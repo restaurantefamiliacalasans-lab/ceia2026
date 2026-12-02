@@ -15,6 +15,7 @@ export const settings = {
   slotMinutes: 30,
   slotCapacity: 0, // capacidade INDICATIVA por horário (0 = não definida). Não é aplicada: não há backend.
   depositPct: 50,
+  priceAdjustPct: 10,
   // Taxas de entrega por bairro (minúsculas), em centavos. Ex.: { centro: 800 }. Vazio = sempre "a confirmar".
   deliveryFees: {} as Record<string, number>,
   closedMessage: 'Nosso período de encomendas para o Natal foi encerrado. Agradecemos por celebrar essa data conosco.',
