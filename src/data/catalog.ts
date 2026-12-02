@@ -1,7 +1,8 @@
 // CATÁLOGO EDITÁVEL — preços em REAIS dentro de m(...); viram centavos inteiros.
+import { settings } from './settings';
 export type Size = 2 | 4 | 6;
 export type Money = number; // centavos
-export const m = (r: number): Money => Math.round(r * 100);
+export const m = (r: number): Money => Math.round(r * (100 + settings.priceAdjustPct));
 export const SIZES: Size[] = [2, 4, 6];
 export const PROTEINS: Record<string, string> = {
   frango: 'Frango inteiro assado recheado com farofa', lombo: 'Lombo suíno ao molho de laranja e ervas',
