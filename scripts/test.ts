@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import { describe, totals, Line } from '../src/utils/pricing';
+import { m } from '../src/data/catalog';
+const kit = (kitId: string, size: 2 | 4 | 6, extra: Record<string, unknown> = {}): Line => ({ kind: 'kit', kitId, size, protein: kitId.includes('cupim') ? 'cupim' : kitId.includes('mam') ? 'maminha' : kitId === 'especial' ? 'lombo' : 'frango', removed: [], addons: {}, qty: 1, ...extra } as Line);
+assert.equal(describe(kit('essencial', 2)).unit, m(119));
+assert.equal(describe(kit('especial', 4)).unit, m(269));
+assert.equal(describe(kit('celebracao-maminha', 6)).unit, m(609));
+assert.equal(describe(kit('celebracao-cupim', 6)).unit, m(549));
+assert.equal(describe(kit('celebracao-maminha', 4, { protein: 'cupim' })).unit, m(419) + m(-40));
+const rem = describe(kit('essencial', 4, { removed: ['farofa'] })); assert.equal(rem.unit, m(229)); assert.equal(rem.pending.length, 1);
+assert.equal(describe(kit('essencial', 4, { protein: 'maminha' })).pending.length, 1);
+assert.equal(describe(kit('essencial', 2, { addons: { 'd-pudim': 2 } })).unit, m(119) + 2 * m(35));
+const l: Line[] = [kit('essencial', 2), { kind: 'product', productId: 'salpicao', optionId: '1kg', qty: 2 }];
+const t = totals(l, 'retirada'); assert.equal(t.subtotal, m(119) + 2 * m(44.9)); assert.equal(t.deposit, Math.round(t.total / 2)); assert.equal(t.balance, t.total - t.deposit); assert.ok(t.definitive);
+assert.equal(totals(l, 'entrega', undefined).definitive, false);
+assert.equal(describe({ kind: 'product', productId: 'x', optionId: '1kg', qty: 1 }).valid, false);
+assert.equal(describe({ kind: 'product', productId: 'salpicao', optionId: '1kg', qty: -1 }).valid, false);
+console.log('Todos os testes passaram.');
